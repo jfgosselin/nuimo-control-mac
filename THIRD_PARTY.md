@@ -2,7 +2,7 @@
 
 ## NuimoBar
 
-This app is a modified copy of [NuimoBar](https://github.com/jeanmichel-png/nuimobar) by Jean-Michel Massey, taken at commit `1f8eaf8`. Most of the original code is still here. It is under the MIT licence in [LICENSE](LICENSE), which also covers the changes.
+This app is a fork of [NuimoBar](https://github.com/jeanmichel-png/nuimobar) by Jean-Michel Massey, taken at commit `1f8eaf8`. Most of the original code is still here. It is under the MIT licence in [LICENSE](LICENSE), which also covers the changes.
 
 ## nuimo-mac
 

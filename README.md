@@ -4,7 +4,7 @@ A menu bar app that puts the Senic Nuimo Control back to work on a Mac. Turn it,
 
 ![The Settings window: a drawing of the Nuimo with a label on each part](docs/settings.png)
 
-This is a modified copy of [NuimoBar](https://github.com/jeanmichel-png/nuimobar) by Jean-Michel Massey, used under the MIT licence. It is an independent project, not affiliated with Senic.
+**This is a fork of [NuimoBar](https://github.com/jeanmichel-png/nuimobar) by [Jean-Michel Massey](https://github.com/jeanmichel-png)**, who wrote the original app and most of the code here. It is used under the MIT licence. Neither project is affiliated with Senic.
 
 ## What it does
 
