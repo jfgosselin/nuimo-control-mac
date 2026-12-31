@@ -32,7 +32,8 @@ else
         echo "warning: no signing identity found; ad-hoc signing (permissions re-prompt after rebuilds)"
     fi
 fi
-codesign --force --sign "$IDENTITY" --identifier co.theforge.NuimoBar "$APP"
+# The hardened runtime keeps other programs from loading code into an app that may press keys.
+codesign --force --options runtime --entitlements NuimoBar.entitlements --sign "$IDENTITY" --identifier co.theforge.NuimoBar "$APP"
 
 echo "Built $APP"
 if [[ "${1:-}" == "--run" ]]; then

@@ -152,4 +152,19 @@ final class NuimoBarTests: XCTestCase {
         XCTAssertFalse(KeepAwake.isPaused(macIdle: 900, nuimoIdle: 3))
         XCTAssertGreaterThanOrEqual(KeepAwake.macIdle, 0)
     }
+
+    func testOnlyTheKnownNuimoIsTrusted() {
+        let mine = UUID()
+        XCTAssertTrue(NuimoDevice.isTrusted(mine, known: nil))
+        XCTAssertTrue(NuimoDevice.isTrusted(mine, known: mine.uuidString))
+        XCTAssertFalse(NuimoDevice.isTrusted(UUID(), known: mine.uuidString))
+    }
+
+    func testOnlyOwnOrAcceptedMeetingsAreJoined() {
+        XCTAssertTrue(MeetingWatcher.mayJoin(status: nil, isOrganizer: false, hasAttendees: false))
+        XCTAssertTrue(MeetingWatcher.mayJoin(status: .accepted, isOrganizer: false, hasAttendees: true))
+        XCTAssertTrue(MeetingWatcher.mayJoin(status: .pending, isOrganizer: true, hasAttendees: true))
+        XCTAssertFalse(MeetingWatcher.mayJoin(status: .pending, isOrganizer: false, hasAttendees: true))
+        XCTAssertFalse(MeetingWatcher.mayJoin(status: nil, isOrganizer: false, hasAttendees: true))
+    }
 }

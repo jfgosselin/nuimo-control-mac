@@ -93,6 +93,13 @@ Each change of the battery level is saved in `~/Library/Logs/NuimoBar/battery.cs
 | Tapping the top edge does nothing | Firmware 2.5.0 does not report that tap |
 | **Calibrate Hover Sensor…** is greyed out | Restart the Mac. It may remember the Nuimo's features from before a firmware update |
 
+## Safety
+
+This app can press keys and run commands, so:
+
+- It remembers the first Nuimo it connects to and ignores any other. Choose **Use Another Nuimo…** in the menu to change it. The Nuimo has no Bluetooth pairing, so this is a check of the device's identity, not strong protection.
+- **Join next meeting** only opens links to known meeting services, from your own events or invites you accepted.
+
 ## Privacy
 
 The app makes no network requests of its own. Settings are kept in `~/Library/Application Support/NuimoBar/config.json`. Logs are kept in `~/Library/Logs/NuimoBar`; they hold sensor readings, gestures and the names of apps that send notifications, but not the notification text.

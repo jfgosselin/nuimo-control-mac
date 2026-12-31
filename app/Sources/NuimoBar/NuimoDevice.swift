@@ -163,12 +163,31 @@ final class NuimoDevice: NSObject, ObservableObject, CBCentralManagerDelegate, C
     func centralManager(_ c: CBCentralManager, didDiscover p: CBPeripheral,
                         advertisementData ad: [String: Any], rssi: NSNumber) {
         let name = (ad[CBAdvertisementDataLocalNameKey] as? String) ?? p.name ?? ""
-        guard name == "Nuimo", peripheral == nil else { return }
+        guard name == "Nuimo", peripheral == nil, Self.isTrusted(p.identifier, known: knownNuimo) else { return }
         peripheral = p
         p.delegate = self
         c.stopScan()
         state = .connecting
         c.connect(p)
+    }
+
+    /// Any device can call itself Nuimo, so after the first one the app only connects to that one.
+    static func isTrusted(_ id: UUID, known: String?) -> Bool { known == nil || known == id.uuidString }
+
+    private var knownNuimo: String? {
+        get { UserDefaults.standard.string(forKey: "nuimo") }
+        set { UserDefaults.standard.set(newValue, forKey: "nuimo") }
+    }
+
+    var hasKnownNuimo: Bool { knownNuimo != nil }
+
+    /// Drops the current Nuimo and takes the next one found.
+    func forget() {
+        knownNuimo = nil
+        let old = peripheral
+        reset()
+        if let old { central.cancelPeripheralConnection(old) }
+        startScan()
     }
 
     func centralManager(_ c: CBCentralManager, didConnect p: CBPeripheral) {
@@ -181,6 +200,7 @@ final class NuimoDevice: NSObject, ObservableObject, CBCentralManagerDelegate, C
     }
 
     func centralManager(_ c: CBCentralManager, didDisconnectPeripheral p: CBPeripheral, error: Error?) {
+        guard p === peripheral else { return }
         ledCharacteristic = nil
         battery = nil
         scheduleKeepAwake()
@@ -220,6 +240,7 @@ final class NuimoDevice: NSObject, ObservableObject, CBCentralManagerDelegate, C
                 flyCalibrationCharacteristic = ch
             case ID.led:
                 ledCharacteristic = ch
+                if knownNuimo == nil { knownNuimo = p.identifier.uuidString }
                 state = .connected
                 lastLEDWrite = Date()
                 ledShownUntil = lastLEDWrite

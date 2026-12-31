@@ -94,6 +94,11 @@ final class MeetingWatcher {
         return nil
     }
 
+    /// Only your own events and invites you accepted. Anyone can put a pending one in your calendar.
+    static func mayJoin(status: EKParticipantStatus?, isOrganizer: Bool, hasAttendees: Bool) -> Bool {
+        isOrganizer || !hasAttendees || status == .accepted || status == .tentative
+    }
+
     private func joinURL(for e: EKEvent) -> URL? {
         Self.meetingURL(in: [e.location, e.notes, e.url?.absoluteString].compactMap { $0 })
     }
@@ -103,7 +108,11 @@ final class MeetingWatcher {
     func joinNext() -> Bool {
         let now = Date()
         let candidates = events(from: now.addingTimeInterval(-30 * 60), to: now.addingTimeInterval(15 * 60))
-            .filter { $0.endDate > now }
+            .filter { e in
+                e.endDate > now && Self.mayJoin(status: e.attendees?.first(where: \.isCurrentUser)?.participantStatus,
+                                                isOrganizer: e.organizer?.isCurrentUser == true,
+                                                hasAttendees: e.hasAttendees || e.organizer != nil)
+            }
         for e in candidates {
             if let url = joinURL(for: e) {
                 NSWorkspace.shared.open(url)
@@ -111,7 +120,7 @@ final class MeetingWatcher {
                 return true
             }
         }
-        onEvent?(hasAccess ? "No meeting link found" : "Calendar access not granted")
+        onEvent?(hasAccess ? "No accepted meeting with a link found" : "Calendar access not granted")
         return false
     }
 }

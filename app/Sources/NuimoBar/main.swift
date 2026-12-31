@@ -73,6 +73,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
         let calibrate = item("Calibrate Hover Sensor…", #selector(calibrateHover))
         if !device.canCalibrateHover { calibrate.action = nil; calibrate.isEnabled = false }
         menu.addItem(calibrate)
+        if device.hasKnownNuimo { menu.addItem(item("Use Another Nuimo…", #selector(forgetNuimo))) }
         let login = item("Open at Login", #selector(toggleLogin))
         login.state = SMAppService.mainApp.status == .enabled ? .on : .off
         menu.addItem(login)
@@ -126,6 +127,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
         NSApp.activate(ignoringOtherApps: true)
         guard alert.runModal() == .alertFirstButtonReturn else { return }
         controller.device.calibrateHover()
+    }
+
+    @objc private func forgetNuimo() {
+        let alert = NSAlert()
+        alert.messageText = "Use another Nuimo?"
+        alert.informativeText = "NuimoBar forgets this Nuimo and connects to the first one it finds. Turn this one off if you want a different one."
+        alert.addButton(withTitle: "Forget This Nuimo")
+        alert.addButton(withTitle: "Cancel")
+        NSApp.activate(ignoringOtherApps: true)
+        guard alert.runModal() == .alertFirstButtonReturn else { return }
+        controller.device.forget()
     }
 
     @objc private func quit() { NSApp.terminate(nil) }
