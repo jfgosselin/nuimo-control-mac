@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "How a gesture becomes an action",
+    "locale": "en",
+    "output": "how-it-works.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "nuimo",
+      "type": "external",
+      "label": "Nuimo Control",
+      "sublabel": "Dial, touch, hover, 81 LEDs"
+    },
+    {
+      "id": "device",
+      "type": "backend",
+      "label": "NuimoDevice",
+      "sublabel": "Bluetooth and gestures"
+    },
+    {
+      "id": "awake",
+      "type": "backend",
+      "icon": "clock",
+      "label": "KeepAwake",
+      "sublabel": "Stops when nobody is there"
+    },
+    {
+      "id": "controller",
+      "type": "backend",
+      "label": "Controller",
+      "sublabel": "Picks and runs the action"
+    },
+    {
+      "id": "config",
+      "type": "database",
+      "label": "config.json",
+      "sublabel": "Actions for each app"
+    },
+    {
+      "id": "settings",
+      "type": "frontend",
+      "label": "Settings window",
+      "sublabel": "Drawing of the Nuimo"
+    },
+    {
+      "id": "screen",
+      "type": "frontend",
+      "label": "On-screen display",
+      "sublabel": "Glass panel"
+    },
+    {
+      "id": "watchers",
+      "type": "backend",
+      "icon": "bell",
+      "label": "Timers and alerts",
+      "sublabel": "Focus, meetings, banners"
+    },
+    {
+      "id": "actions",
+      "type": "backend",
+      "label": "SystemActions",
+      "sublabel": "Keys, volume, scripts"
+    },
+    {
+      "id": "macos",
+      "type": "external",
+      "label": "macOS and apps",
+      "sublabel": "Spaces, media, app in front"
+    }
+  ],
+  "connections": [
+    {
+      "id": "input",
+      "from": "nuimo",
+      "to": "device",
+      "label": "Touch, turn, wave",
+      "variant": "emphasis"
+    },
+    {
+      "id": "gesture",
+      "from": "device",
+      "to": "controller",
+      "label": "Gesture",
+      "variant": "emphasis"
+    },
+    {
+      "id": "lookup",
+      "from": "controller",
+      "to": "config",
+      "label": "App action, else all apps"
+    },
+    {
+      "id": "edit",
+      "from": "settings",
+      "to": "config",
+      "label": "Save choice"
+    },
+    {
+      "id": "run",
+      "from": "controller",
+      "to": "actions",
+      "label": "Run action",
+      "variant": "emphasis"
+    },
+    {
+      "id": "post",
+      "from": "actions",
+      "to": "macos",
+      "label": "Keys need Accessibility",
+      "variant": "security"
+    },
+    {
+      "id": "mirror",
+      "from": "controller",
+      "to": "screen",
+      "label": "Lights and name"
+    },
+    {
+      "id": "alerts",
+      "from": "watchers",
+      "to": "controller",
+      "label": "Countdown or emoji"
+    },
+    {
+      "id": "ping",
+      "from": "awake",
+      "to": "device",
+      "label": "Blank picture, 20 s",
+      "variant": "dashed"
+    },
+    {
+      "id": "leds",
+      "from": "device",
+      "to": "nuimo",
+      "label": "LED pictures"
+    },
+    {
+      "id": "feedback",
+      "from": "controller",
+      "to": "device",
+      "label": "Feedback"
+    }
+  ]
+}
