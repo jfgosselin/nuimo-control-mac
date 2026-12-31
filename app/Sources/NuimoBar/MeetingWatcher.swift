@@ -94,9 +94,9 @@ final class MeetingWatcher {
         return nil
     }
 
-    /// Only your own events and invites you accepted. Anyone can put a pending one in your calendar.
+    /// Only your own events and invites you accepted. Anyone can put an invite in your calendar, and some calendars mark it tentative by themselves.
     static func mayJoin(status: EKParticipantStatus?, isOrganizer: Bool, hasAttendees: Bool) -> Bool {
-        isOrganizer || !hasAttendees || status == .accepted || status == .tentative
+        isOrganizer || !hasAttendees || status == .accepted
     }
 
     private func joinURL(for e: EKEvent) -> URL? {

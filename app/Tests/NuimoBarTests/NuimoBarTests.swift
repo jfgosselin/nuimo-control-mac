@@ -165,6 +165,7 @@ final class NuimoBarTests: XCTestCase {
         XCTAssertTrue(MeetingWatcher.mayJoin(status: .accepted, isOrganizer: false, hasAttendees: true))
         XCTAssertTrue(MeetingWatcher.mayJoin(status: .pending, isOrganizer: true, hasAttendees: true))
         XCTAssertFalse(MeetingWatcher.mayJoin(status: .pending, isOrganizer: false, hasAttendees: true))
+        XCTAssertFalse(MeetingWatcher.mayJoin(status: .tentative, isOrganizer: false, hasAttendees: true))
         XCTAssertFalse(MeetingWatcher.mayJoin(status: nil, isOrganizer: false, hasAttendees: true))
     }
 }

@@ -263,7 +263,7 @@ final class NuimoDevice: NSObject, ObservableObject, CBCentralManagerDelegate, C
     }
 
     func peripheral(_ p: CBPeripheral, didUpdateValueFor ch: CBCharacteristic, error: Error?) {
-        guard let d = ch.value, !d.isEmpty else { return }
+        guard p === peripheral, let d = ch.value, !d.isEmpty else { return }
         let bytes = [UInt8](d)
         if [ID.button, ID.swipe, ID.fly, ID.rotation].contains(ch.uuid) { lastInput = Date() }
         switch ch.uuid {

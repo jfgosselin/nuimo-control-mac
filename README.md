@@ -97,7 +97,7 @@ Each change of the battery level is saved in `~/Library/Logs/NuimoBar/battery.cs
 
 This app can press keys and run commands, so:
 
-- It remembers the first Nuimo it connects to and ignores any other. Choose **Use Another Nuimo…** in the menu to change it. The Nuimo has no Bluetooth pairing, so this is a check of the device's identity, not strong protection.
+- It trusts the first Nuimo it connects to, remembers it and ignores any other. Set it up where no one else has a Nuimo switched on. Choose **Use Another Nuimo…** in the menu to change it. The Nuimo has no Bluetooth pairing, so this is a check of the device's identity, not strong protection.
 - **Join next meeting** only opens links to known meeting services, from your own events or invites you accepted.
 
 ## Privacy
